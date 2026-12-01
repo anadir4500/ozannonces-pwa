@@ -363,6 +363,16 @@ nav button.active{color:var(--orange-dark);}
 <script>
 const API_BASE = 'https://www.ozannonces.fr';
 
+/* ===== Lien vers l'application ÔZAnnonces Maroc (application France uniquement) ===== */
+// Identifiant (package name) de l'application Maroc sur Google Play, ex. 'com.votrenom.ozannonces.ma'.
+// Tant qu'il n'est pas renseigné, le lien reste masqué.
+const MA_APP_PKG = 'REMPLACER.PAR.PAQUET.MA';
+function openMaApp(){ openExternal('https://play.google.com/store/apps/details?id=' + MA_APP_PKG); }
+function maAppRow(extraStyle){
+  if(!MA_APP_PKG || MA_APP_PKG.indexOf('REMPLACER') === 0) return '';
+  return `<div class="menu-row" ${extraStyle ? 'style="' + extraStyle + '"' : ''} onclick="openMaApp()"><span class="l">🇲🇦 Vous avez aussi des attaches au Maroc ? Installer ÔZAnnonces Maroc</span><span>›</span></div>`;
+}
+
 /* ===== Conformité Google Play : liens externes, signalement, blocage, suppression de compte ===== */
 // Les achats de boosts ne sont pas proposés dans l'app (règles de paiement de Google Play) : ils restent sur le site.
 const OZ_BOOST_IN_APP = false;
@@ -2215,6 +2225,7 @@ function renderProfilLoggedIn(user){
     <div class="menu-row" onclick="openMesAnnonces()"><span class="l">📋 Mes annonces</span><span>›</span></div>
     <div class="menu-row" onclick="openMessagerie()"><span class="l">💬 Ma Messagerie</span><span>›</span></div>
     ${user.is_admin ? `<div class="menu-row" onclick="openAdmin('open')"><span class="l">🛡️ ${ozT('adm_menu')}</span><span>›</span></div>` : ''}
+    ${maAppRow()}
     <button class="btn ghost" style="margin-top:14px;" onclick="logout()">Se déconnecter</button>
     <button class="btn danger" style="margin-top:10px;" onclick="deleteAccount()">${ozT('del_btn')}</button>
     <div style="text-align:center;margin-top:16px;font-size:12.5px;color:var(--muted);">
@@ -2235,6 +2246,7 @@ function renderProfilLoggedOut(){
     <button class="btn" onclick="submitLogin()">Se connecter</button>
     <p style="text-align:center;color:var(--muted);font-size:13.5px;margin:18px 0 8px;">Pas encore de compte ?</p>
     <button class="btn ghost" onclick="openRegister()">Créer un compte</button>
+    ${maAppRow('margin-top:22px;')}
   `;
 }
 
